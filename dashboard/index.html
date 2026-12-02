@@ -10,7 +10,7 @@
 <header class="masthead">
   <div>
     <h1>Token Radar</h1>
-    <p class="sub">Which pre-token protocol is worth farming next — and what to do about it. Snapshot 14 Nov 2026. Every value on this page is this entry's own claim, fitted from the snapshot's own figures.</p>
+    <p class="sub">Which pre-token protocol is worth farming next — and what to do about it. Every value on this page is this entry's own claim, fitted from the snapshot's own figures.</p>
   </div>
   <dl class="kpi" id="kpi" aria-label="Model summary"></dl>
 </header>
@@ -28,54 +28,54 @@
       <label>Category
         <select id="cat"><option value="">All categories</option></select>
       </label>
-      <label class="check"><input type="checkbox" id="wl"> Watchlist only</label>
-      <label class="check"><input type="checkbox" id="flagged"> Flagged TVL only</label>
       <label>Sort
         <select id="sort">
-          <option value="value">Implied value (rank)</option>
-          <option value="tvl">TVL</option>
-          <option value="odds">Launch odds</option>
-          <option value="age">Age</option>
-          <option value="name">Name</option>
+          <option value="rank">By rank</option>
+          <option value="value">By implied value</option>
+          <option value="tvl">By TVL</option>
+          <option value="growth">By 7-day growth</option>
         </select>
       </label>
-      <p class="count" id="count" aria-live="polite"></p>
+      <label class="check"><input type="checkbox" id="watch"> Watchlist only</label>
+      <label class="check"><input type="checkbox" id="flagged"> Flagged TVL only</label>
     </form>
     <div class="tablewrap">
       <table id="board">
-        <thead><tr>
-          <th scope="col">Rank</th><th scope="col">Protocol</th><th scope="col">Category</th>
-          <th scope="col">Chains</th><th scope="col">TVL</th><th scope="col">7d</th>
-          <th scope="col">Age</th><th scope="col">Implied value</th><th scope="col">90% range</th><th scope="col">1y odds</th>
-        </tr></thead>
-        <tbody></tbody>
+        <thead>
+          <tr><th>Rank</th><th>Protocol</th><th>Category</th><th>TVL</th><th>7d</th><th>Implied value</th><th></th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
       </table>
     </div>
-    <p class="hint">Select a row to see how its value is built, its interval, its odds and its farm plan.</p>
-    <article id="detail" class="detail" hidden aria-label="Protocol detail"></article>
+    <p class="count" id="count"></p>
+    <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
   </section>
-  <section id="tab-live" hidden aria-label="Protocols whose token already trades">
-    <p class="note">These protocols record a token. The board never ranks them: a token that already trades is not a launch to come. Where the snapshot carries a usable market cap it is shown; where it records a token but no usable market cap, that is said plainly.</p>
-    <div class="tablewrap"><table id="livetab">
-      <thead><tr><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Market cap</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
+  <section id="tab-live" aria-label="Live tokens" hidden>
+    <h2>Live tokens</h2>
+    <p>These protocols already have a token trading. The board shows the market's own value for them, not a model's — they are the sample the implied values are fitted on.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Market cap</th><th>7d</th></tr></thead>
+        <tbody id="liveRows"></tbody>
+      </table>
+    </div>
   </section>
-  <section id="tab-aside" hidden aria-label="Protocols set aside">
-    <p class="note">Set aside by one rule on the category field, never by name: a wrapped, staked, bridged or exchange product is not a protocol still waiting on a launch of its own. The rule is the same six categories the house's watchlist rule uses.</p>
-    <div class="tablewrap"><table id="asidetab">
-      <thead><tr><th scope="col">Protocol</th><th scope="col">Category</th><th scope="col">Why set aside</th></tr></thead>
-      <tbody></tbody>
-    </table></div>
+  <section id="tab-aside" aria-label="Set aside" hidden>
+    <h2>Set aside</h2>
+    <p>Protocols the board does not rank: pre-token ones that are exchanges or versioned pools, and pre-token ones below the floor that the board's 214 rows did not reach. They are listed so the cut is visible, not hidden.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Protocol</th><th>Category</th><th>TVL</th><th>Why set aside</th></tr></thead>
+        <tbody id="asideRows"></tbody>
+      </table>
+    </div>
   </section>
-  <section id="tab-method" hidden aria-label="How it scores">
-    <article id="method" class="method"></article>
+  <section id="tab-method" aria-label="How it scores" hidden>
+    <h2>How it scores</h2>
+    <div id="method"></div>
   </section>
 </main>
-<footer>
-  <p>Built from the sealed snapshot of 14 Nov 2026. Implied values are the entry's own claim, never make.fun's. Say a protocol records no token, never that it has none: the snapshot is DefiLlama's record, not proof.</p>
-</footer>
-<script src="../data.js"></script>
+<script src="data.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
